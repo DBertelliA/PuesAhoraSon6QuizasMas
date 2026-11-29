@@ -1,11 +1,17 @@
 package com.example.aplicacioncon4botones
 
+import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.SharedPreferences
 import android.icu.util.Calendar
+import android.os.Build
 import android.os.Bundle
 import android.provider.AlarmClock
 import android.view.View
+import android.widget.ArrayAdapter
 import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -32,14 +38,22 @@ class Activity : AppCompatActivity() {
     private lateinit var configBinding : ActivityMainBinding
 
     //Variable usada para almacemar un tipo de biblioteca que me permite obtener las unidades horarias del sistema android
+    @RequiresApi(Build.VERSION_CODES.N)
+
     private var unidades = Calendar.getInstance()
 
     private var classForFrameURL : ConfigForURL = ConfigForURL(this)
 
     private var classForFramePin : ConfigForPing = ConfigForPing(this)
 
+    private lateinit var adapter : ArrayAdapter<String>
+
+    private lateinit var sharedFich : SharedPreferences
 
 
+
+    @SuppressLint("ResourceAsColor")
+    @RequiresApi(Build.VERSION_CODES.N)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -55,20 +69,31 @@ class Activity : AppCompatActivity() {
         }
 
         //Glide, es una bliblioteca importada de github el cual tiene la funcion de hacer funcionar los gifs en imageView
+        sharedFich = getSharedPreferences(getString(R.string.fichero_compalta),MODE_PRIVATE)
+        var valor = sharedFich.getString(getString(R.string.Fondo), "S")
+        if(valor != "N") {
+            Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF1)
+            Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF2)
+            Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF3)
+        }else{
+            configBinding.imagVF1.setBackgroundColor(R.color.negro)
+            configBinding.imagVF2.setBackgroundColor(R.color.negro)
+            configBinding.imagVF3.setBackgroundColor(R.color.negro)
+        }
         Glide.with(this).asGif().load(R.drawable.jevil).into(configBinding.jevilsView)
-
         configBinding.jevilsViewHurt.visibility = View.GONE
-        Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF1)
-        Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF2)
-        Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF3)
+
         onStart()
     }
 
     /**
      * En el metodo onStart, se asignan las funciones a todos los botones mas no la logica
      */
+    @RequiresApi(Build.VERSION_CODES.N)
     override fun onStart() {
         super.onStart()
+        var valor = sharedFich.getString(getString(R.string.amable), "N")
+        if(valor != "S"){
         configBinding.jevilsView.setOnClickListener {
             configBinding.jevilsView.visibility =  View.GONE
             configBinding.jevilsViewHurt.visibility = View.VISIBLE
@@ -80,6 +105,30 @@ class Activity : AppCompatActivity() {
 
                 }
             }.start()
+        }
+        }else{
+            var nombre = sharedFich.getString(getString(R.string.nombreDeUsuario), "Error")
+            var fecha = sharedFich.getString(getString(R.string.Fecha), "Error")
+            var pais = sharedFich.getString(getString(R.string.Pais), "Error")
+
+            configBinding.jevilsView.setOnClickListener {
+                AlertDialog.Builder(this).setTitle("Jevil")
+                    .setMessage("HEY!! Asique tu nombre es $nombre")
+                    .setPositiveButton("Aceptar"){ dialog,_ ->
+
+                        AlertDialog.Builder(this).setTitle("Jevil")
+                        .setMessage("Encantado, soy jevil, tomaré un registro de esta fecha $fecha en mi memoria JUJUJU")
+                        .setPositiveButton("Aceptar"){ dialog,_ ->
+
+                            AlertDialog.Builder(this).setTitle("Jevil")
+                            .setMessage("Ademas vives en $pais... No tengo nada mas que decir, ya puedes irte")
+                            .setPositiveButton("Aceptar"){ dialog,_ -> dialog.dismiss()
+                            }.show()
+
+                        }.show()
+
+                    }.show()
+            }
         }
 
 
