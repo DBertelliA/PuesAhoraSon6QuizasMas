@@ -2,6 +2,7 @@
 <resources>
     <string name="fichero_compalta">sharedConfg</string>
 
+    <string name="interactuado">interactuado</string>
     <string name="nombreDeUsuario">nombreDeUsuario</string>
     <string name="Pais">Pais</string>
     <string name="Fondo">S</string>

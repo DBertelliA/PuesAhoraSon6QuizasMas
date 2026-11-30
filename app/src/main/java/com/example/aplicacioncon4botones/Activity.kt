@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.aplicacioncon4botones.databinding.ActivityMainBinding
@@ -51,7 +52,6 @@ class Activity : AppCompatActivity() {
     private lateinit var sharedFich : SharedPreferences
 
 
-
     @SuppressLint("ResourceAsColor")
     @RequiresApi(Build.VERSION_CODES.N)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,15 +83,14 @@ class Activity : AppCompatActivity() {
         Glide.with(this).asGif().load(R.drawable.jevil).into(configBinding.jevilsView)
         configBinding.jevilsViewHurt.visibility = View.GONE
 
-        onStart()
+        start()
     }
 
     /**
      * En el metodo onStart, se asignan las funciones a todos los botones mas no la logica
      */
     @RequiresApi(Build.VERSION_CODES.N)
-    override fun onStart() {
-        super.onStart()
+     fun start() {
         var valor = sharedFich.getString(getString(R.string.amable), "N")
         if(valor != "S"){
         configBinding.jevilsView.setOnClickListener {
@@ -106,30 +105,43 @@ class Activity : AppCompatActivity() {
                 }
             }.start()
         }
-        }else{
+        }else {
+
             var nombre = sharedFich.getString(getString(R.string.nombreDeUsuario), "Error")
             var fecha = sharedFich.getString(getString(R.string.Fecha), "Error")
             var pais = sharedFich.getString(getString(R.string.Pais), "Error")
 
-            configBinding.jevilsView.setOnClickListener {
-                AlertDialog.Builder(this).setTitle("Jevil")
-                    .setMessage("HEY!! Asique tu nombre es $nombre")
-                    .setPositiveButton("Aceptar"){ dialog,_ ->
-
-                        AlertDialog.Builder(this).setTitle("Jevil")
-                        .setMessage("Encantado, soy jevil, tomaré un registro de esta fecha $fecha en mi memoria JUJUJU")
-                        .setPositiveButton("Aceptar"){ dialog,_ ->
+            if (nombre != "Error" || fecha != "Error" || pais != "Error") {
+                configBinding.jevilsView.setOnClickListener {
+                    AlertDialog.Builder(this).setTitle("Jevil")
+                        .setMessage("HEY!! Asique tu nombre es $nombre")
+                        .setPositiveButton("Aceptar") { dialog, _ ->
 
                             AlertDialog.Builder(this).setTitle("Jevil")
-                            .setMessage("Ademas vives en $pais... No tengo nada mas que decir, ya puedes irte")
-                            .setPositiveButton("Aceptar"){ dialog,_ -> dialog.dismiss()
-                            }.show()
+                                .setMessage("Encantado, soy jevil, tomaré un registro de esta fecha $fecha en mi memoria JUJUJU")
+                                .setPositiveButton("Aceptar") { dialog, _ ->
+
+                                    AlertDialog.Builder(this).setTitle("Jevil")
+                                        .setMessage("Ademas vives en $pais... No tengo nada mas que decir, ya puedes irte")
+                                        .setPositiveButton("Aceptar") { dialog, _ ->
+                                            dialog.dismiss()
+                                        }.show()
+
+                                }.show()
 
                         }.show()
-
-                    }.show()
+                }
+            } else {
+                configBinding.jevilsView.setOnClickListener {
+                    AlertDialog.Builder(this).setTitle("Jevil")
+                        .setMessage("MMMmm... Quien eres y que quieres, no te conozco, no me toques")
+                        .setPositiveButton("Aceptar") { dialog, _ ->
+                            dialog.dismiss()
+                        }.show()
+                }
             }
-        }
+          }
+
 
 
 

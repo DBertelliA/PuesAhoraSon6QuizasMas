@@ -104,7 +104,7 @@ class ConfigOptions : AppCompatActivity() {
                 startActivity(intencion)
             }else {
                 AlertDialog.Builder(this).setTitle("¿Estas seguro?")
-                    .setMessage("¿Estas seguro de que quieres continuar? Si no completas todo, no podras hablar con el bicho ")
+                    .setMessage("¿Estas seguro de que quieres continuar? Si no completas todo, posiblemente no le agrades a jevil")
                     .setPositiveButton("Si") { _, _ ->
                         val intencion =
                             Intent(this, com.example.aplicacioncon4botones.Activity::class.java)
