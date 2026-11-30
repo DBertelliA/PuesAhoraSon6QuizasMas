@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:background="@color/negro"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
@@ -11,11 +12,12 @@
         style="?android:attr/progressBarStyle"
         android:layout_width="179dp"
         android:layout_height="272dp"
-        app:layout_constraintBottom_toBottomOf="@+id/btnExample"
-        app:layout_constraintEnd_toEndOf="@+id/btnExample"
-        app:layout_constraintStart_toStartOf="@+id/btnExample"
-        app:layout_constraintTop_toTopOf="@+id/btnExample"
-        app:layout_constraintVertical_bias="0.504" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.504"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.498" />
 
     <Button
         android:id="@+id/btnExample"
@@ -24,8 +26,10 @@
         android:text="Escuchar Chiste"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.253"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.443" />
 
     <Button
         android:id="@+id/btnBack"

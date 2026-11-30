@@ -31,8 +31,10 @@ import com.example.aplicacioncon4botones.configuraciones.ConfigOptions
  * 2. Botón de seteo de alarma a dos minutos
  * 3. Botón url, al presionarlo, saldra una tarjeta que capturará lo que le escribas, convirtiendolo en una url si no tiene su estructura o autocompletandolo para que no genere error
  * 4. Botón ubicacion, Parecido al anterior, es como el buscador de la ubicacion del google maps, el cual con poner cualquier cosa, te llevará a dicha cosa
+ * 5. Boton que te lleva a un juego de adivinar dados
+ * 6. Boton que te lleva a una pantalla para contar chistes
  * @author Daniel
- * @Version 1.0
+ * @Version 1.1
  */
 
 class Activity : AppCompatActivity() {
@@ -70,6 +72,8 @@ class Activity : AppCompatActivity() {
 
         //Glide, es una bliblioteca importada de github el cual tiene la funcion de hacer funcionar los gifs en imageView
         sharedFich = getSharedPreferences(getString(R.string.fichero_compalta),MODE_PRIVATE)
+
+        //Esta zona comprueba si: si esta selccionado el checkBox, se activan los tres gifs que actuan como fondo, caso contrario, lo setea a un background negro
         var valor = sharedFich.getString(getString(R.string.Fondo), "S")
         if(valor != "N") {
             Glide.with(this).asGif().load(R.drawable.backgjev).into(configBinding.imagVF1)
@@ -91,6 +95,8 @@ class Activity : AppCompatActivity() {
      */
     @RequiresApi(Build.VERSION_CODES.N)
      fun start() {
+         //Aqui se comprueban los parametros del slicer o switch, si eres amable, tendras permitido hablar con jevil mediante el muestreo de datos
+         //...si as introducido datos, en caso contrario, no te reconiocerá y te lo estará recordando constantemente si lo tocas
         var valor = sharedFich.getString(getString(R.string.amable), "N")
         if(valor != "S"){
         configBinding.jevilsView.setOnClickListener {
@@ -106,7 +112,7 @@ class Activity : AppCompatActivity() {
             }.start()
         }
         }else {
-
+            //Aqui se obtienen los resultados de los huecos, en caso de estar vacios o de no haber introducido datos por primera vez, seguirá el flujo contrario
             var nombre = sharedFich.getString(getString(R.string.nombreDeUsuario), "Error")
             var fecha = sharedFich.getString(getString(R.string.Fecha), "Error")
             var pais = sharedFich.getString(getString(R.string.Pais), "Error")

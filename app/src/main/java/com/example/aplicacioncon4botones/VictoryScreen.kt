@@ -6,6 +6,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.aplicacioncon4botones.databinding.VictoriaBinding
 
+/**
+ * Esta clase solo tiene la intencion de mostrarte una pantalla de victoria en caso de que ganes el juego de los dados
+ */
 class VictoryScreen : AppCompatActivity() {
     private lateinit var confB : VictoriaBinding
 

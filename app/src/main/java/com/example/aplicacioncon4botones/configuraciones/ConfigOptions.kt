@@ -17,6 +17,11 @@ import com.example.aplicacioncon4botones.R
 import com.example.aplicacioncon4botones.databinding.ConfMenuBinding
 import androidx.core.content.edit
 
+/**
+ * Clase dedicada a la configuracion de algunas de las opciones para poder interactuar con la mascota
+ * En esta clase se podra configurar el nombre, la fecha y el pais principalmente
+ * Luego una serie de acciones que cambian el comportamiento de jevil y el fondo
+ */
 class ConfigOptions : AppCompatActivity() {
     private lateinit var confgB : ConfMenuBinding
 
@@ -44,7 +49,9 @@ class ConfigOptions : AppCompatActivity() {
             "Arabia Saudí", "Turquía", "Rusia", "Ucrania", "Indonesia");
     }
 
-
+    /**
+     * Clase onCreate, sin mucho misterio
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -60,6 +67,17 @@ class ConfigOptions : AppCompatActivity() {
 
     }
 
+    /**
+     * Clase OnStart, esta se encarga de cambiar la lista de paises auno mutable,
+     * Iniciar el adaptador para que aparezcan en el espiner
+     * Comprobar que los valores del switch y del checkbox tengan una serie de valores para determinar si estar activos o no
+     * Luego, Una vez dentro tendras la posibilidad de introducir datos para jevil, este se quedará con los ultimos datos
+     * validos introducidos en el programa, por lo que no se resetearán si salen del menu con los datos vacios
+     * (Conformado por un textfield, un spinner<String> y un dataPicker como datos esenciales, que se recogerán cuando le des al boton de volver)
+     * Si dejas alguno de los campos vacios, no se recogerá ninguno, ademas de que se te pedirá confirmacion de la salida en ese caso, puesto que
+     * puedes entrar a dicho menú solo con la intencion de activar o desactivar el checkbox o el switch para cambiar o el background o tu forma de tratar a jevil
+     *
+     */
     override fun onStart() {
         super.onStart()
         listaAl = paises.namePaises.toMutableList()
@@ -141,6 +159,9 @@ class ConfigOptions : AppCompatActivity() {
 
     }
 
+    /**
+     * Este adaptador adapata a un formato legible la lista de paises obtenida por el objeto y pasada a lista mutable al inicio del programa
+     */
     fun adapterInit(){
         adapter = ArrayAdapter<String> (
             this,
@@ -150,11 +171,24 @@ class ConfigOptions : AppCompatActivity() {
         confgB.spinnerPaises.setAdapter(adapter)
     }
 
+    /**
+     * Relacionado junto con el dataPicker, este metodo recoge su informacion de manera sencilla
+     * y lo setea a unos valores establecidos al ser llamado
+     */
     fun obtDate(){
         dia = confgB.editTextDate.dayOfMonth;
         mes = confgB.editTextDate.month;
         año = confgB.editTextDate.year;
     }
+
+    /**
+     * FondoSetter y amableSetter, tienen la intencion de cambiar una unica caracteristica, pero en funcionalidad son iguales
+     *
+     * FondoSetter: Cambia un valor necesario del documento compartido para que en el activity principal se sepa si hay que
+     * poner o no poner el fondo animado
+     *
+     * amableSetter: Tiene la finalidad de decirle al main si quieres pegar o no a Jevil, sisi, pegar, golpear
+     */
     fun fondoSetter(){
         shareFich = getSharedPreferences(getString(R.string.fichero_compalta),MODE_PRIVATE)
         var valor = shareFich.getString(getString(R.string.Fondo), "S")

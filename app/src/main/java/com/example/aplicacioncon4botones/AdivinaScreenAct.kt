@@ -14,6 +14,11 @@ import java.util.concurrent.TimeUnit
 import kotlin.jvm.Throws
 import kotlin.random.Random
 
+/**
+ * Esta clase tiene la intencion de generar un juego de dados, en el que presionando en una imagen con un cubo,
+ * dependerás de la suerte luego de capturar una informacion en un textfield para ver si aadivinas un numero
+ * entre 3 a 18
+ */
 class AdivinaScreenAct : AppCompatActivity(){
 
     private lateinit var confBind : DadosMainGamerBinding
@@ -39,6 +44,10 @@ class AdivinaScreenAct : AppCompatActivity(){
         init()
     }
 
+    /**
+     * Este init posee la logica de pulsaciones en las imagenes y en los botones, ademas de controlar las veces que puedes presionar sobre
+     * el cubo para tirar los dados (osaea, solo una vez hasta que termine)
+     */
     fun init(){
         confBind.txtResultado.visibility = View.VISIBLE;
 
@@ -65,11 +74,13 @@ class AdivinaScreenAct : AppCompatActivity(){
     }
 
 
+    /**
+     * Este metodo tiene un hilo aparte que ejecuta un metodo que cambia y suma los valores tanto de las imagenes
+     * como del total, este, luego de un tiempo, te mostrará el resultado de la suma llamando a otro metodo
+     */
     fun launcherAsync(){
         var hiloAsync = Executors.newSingleThreadScheduledExecutor()
         var msc = 1000
-
-
         //un hilo para mostrar los cambios de imagenes simulando una tirada de dado
         for(i in 1..5){
             hiloAsync.schedule({
@@ -86,7 +97,12 @@ class AdivinaScreenAct : AppCompatActivity(){
 
     }
 
-
+    /**
+     * Este metodo tiene la finalidad de generar una lista con los numero que se van a sumar, luego
+     * ejecutar de 1 en 1 un cambio de imagen de los tres dados con un numero aleatorio que se va a ejecutar cada poco
+     * y de ultimo sumara los numeros de la lista y seteara los numeros de los dados a las posiciones de la lista
+     * para simular el lance que ha salido
+     */
     fun throwInTime(){
         var listaNumero = Array(3){
             Random.nextInt(1,6)
@@ -105,7 +121,9 @@ class AdivinaScreenAct : AppCompatActivity(){
         }
     }
 
-
+    /**
+     * Metodo que contiene un switch de cambio de imagen
+     */
     fun swicherAnimado(imgV : ImageView, number : Int){
         when(number){
             1-> imgV.setImageResource(R.drawable.dado1)
@@ -117,9 +135,14 @@ class AdivinaScreenAct : AppCompatActivity(){
         }
     }
 
+    /**
+     * Este metodo tiene la intencion de comprobar si la suma redirigir el flujo con el numero devuelto del metodo verificador
+     * ,te llevará a una pantalla de victoria, en caso de fallar te dirá con un toast que has fallado
+     * y en caso de estar vacio, te dirá que ta vacio
+     */
     fun viewResult(){
         confBind.txtResultado.text = suma.toString()
-        verifier(suma)
+        verifier()
         booleano = false;
         runOnUiThread{
             if(numerin == 1){
@@ -137,7 +160,10 @@ class AdivinaScreenAct : AppCompatActivity(){
 
     }
 
-    private fun verifier(sum: Int) {
+    /**
+     * Este es el metodo que setea el numero que permitirá al metodo viewresult ejecutar si flujo
+     */
+    private fun verifier() {
         var valorC = confBind.NumeroField.text.toString().toIntOrNull()
 
         if(valorC != null) {

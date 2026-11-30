@@ -15,6 +15,9 @@ import com.example.aplicacioncon4botones.databinding.ActividadChistesBinding
 import java.util.Locale
 import kotlin.math.floor
 
+/**
+ * Esta clase tiene la funcion de reproducir una secuencia de chistes ordenadas en un documento
+ */
 class ActividadChistes : AppCompatActivity() {
 
     private lateinit var binding : ActividadChistesBinding
@@ -34,6 +37,14 @@ class ActividadChistes : AppCompatActivity() {
         initEvent()
     }
 
+    /**
+     * El init Hander, inicializa una secuencia de eventos que van desde:
+     *
+     * La desaparicion y aparicion de unos botones con la intencion de aparentar una carga de datos y ejecucuion de un progressBar para dar el la ilusion
+     * Luego de eso, se ejecuta un hilo que hace reaparecer lso objetos y quita el progressbar y cuenta con
+     * una voz sintetica una frase preseleccionada
+     *
+     */
     private fun initHander() {
         handler = Handler(Looper.getMainLooper())
         binding.progressBar.visibility = View.VISIBLE
@@ -48,7 +59,6 @@ class ActividadChistes : AppCompatActivity() {
                 binding.progressBar.visibility = View.GONE
                 val description = getString(R.string.describe).toString()
                 speakMeDescription(description)
-                Log.i(MYTAG,"Se ejecuta correctamente el hilo")
                 binding.btnExample.visibility = View.VISIBLE
                 binding.grupoChiste.visibility = View.VISIBLE
                 binding.btnBack.visibility = View.VISIBLE
@@ -58,20 +68,27 @@ class ActividadChistes : AppCompatActivity() {
     }
 
 
-
+    /**
+     * Este metodo es por asi decirlo el contructor de la voz sintetica que permite a android reproducir una
+     * pista de audio de un texto escrito
+     */
     private fun configureTextToSpeech() {
         textToSpeech = TextToSpeech(applicationContext, TextToSpeech.OnInitListener {
             if(it != TextToSpeech.ERROR){
                 textToSpeech.language = Locale.getDefault()
-
-                Log.i(MYTAG,"Sin problemas en la configuración TextToSpeech")
             }else{
-                Log.i(MYTAG,"Error en la configuración TextToSpeech")
+                Log.i(MYTAG,"Error")
             }
         })
     }
 
-
+    /**
+     * Este metodo tiene la funcion de llamar a un chiste si el boton que se muestra en pantalla se pulsa dos veces seguidas, en
+     * caso contrario, soltará una frase que te aviusará de pulsar dos veces
+     *
+     * Una vez pulsado dos veces, dependiendo de que radioButton tengas elegido, se activará un evento en donde se contará un chiste aleatorio
+     * en caso de estar en el radioButton aleatorio, o uno en concreto en caso de haber seleccionado uno de los radios con un chiste
+     */
     private fun initEvent() {
         var selec = "Aleatorio"
         binding.grupoChiste.check(R.id.radioButton11)
@@ -111,11 +128,17 @@ class ActividadChistes : AppCompatActivity() {
     }
 
 
+    /**
+     * Esta es la funcion usada para que todo lo que se pase de texto sañga en pista de audio
+     */
     private fun speakMeDescription(s: String) {
-        Log.i(MYTAG,"Intenta hablar")
         textToSpeech.speak(s, TextToSpeech.QUEUE_FLUSH, null, null)
     }
 
+    /**
+     * Este metodo tiene la finalidad de devolver o un chiste aleatorio en caso de pasarle la palabra aleatorio
+     * o un chiste en concreto en caso de pasarle una palabra chistex en concreto
+     */
     private fun numeroAleConChiste(seleccion : String): String{
         Toast.makeText(this, seleccion, Toast.LENGTH_LONG).show()
         if(seleccion != "Aleatorio"){
@@ -150,6 +173,10 @@ class ActividadChistes : AppCompatActivity() {
         return "Error en el chiste"
     }
 
+    /**
+     * Este es el metodo que se va a llamar una vez que se detecten en el metodo principal dos toques
+     * en un periodo determinado
+     */
     private fun executorDoubleTouch(chiste: String) {
         speakMeDescription(chiste)
     }
